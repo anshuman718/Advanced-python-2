@@ -1,0 +1,24 @@
+from pathlib import Path
+
+
+def main() -> None:
+    txt_path = Path(__file__).resolve()
+    if txt_path.suffix.lower() != ".txt":
+        raise ValueError("Run this program from a .txt file.")
+
+    py_path = txt_path.with_suffix(".py")
+    if py_path.exists():
+        raise FileExistsError(f"Refusing to overwrite {py_path}")
+
+    txt_path.rename(py_path)
+    try:
+        print(f"Temporarily renamed to {py_path.name}")
+        input("Check the folder, then press Enter to restore the .txt name...")
+    finally:
+        py_path.rename(txt_path)
+
+    print(f"Restored as {txt_path.name}")
+
+
+if __name__ == "__main__":
+    main()
